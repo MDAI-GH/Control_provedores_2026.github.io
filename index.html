@@ -155,7 +155,7 @@ tbody td strong{color:var(--text);font-weight:600}
 /* FORM */
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .form-full{grid-column:1/-1}
-.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group{display:flex;flex-direction:column;gap:5px;min-width:0}
 .form-group label{font-size:12px;font-weight:600;color:var(--gray-700)}
 .form-group input,.form-group select,.form-group textarea{padding:9px 12px;border:1px solid var(--border);border-radius:var(--rs);font-family:inherit;font-size:13.5px;outline:none;transition:border-color .15s;color:var(--text);background:var(--surface)}
 .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--focus-ring)}
@@ -566,9 +566,9 @@ tbody td strong{color:var(--text);font-weight:600}
       </div>
       <!-- Campo UF: solo visible si la OC seleccionada es en UF -->
       <div id="f-uf-row" style="display:none;margin-top:12px;padding:12px 14px;background:var(--warn-bg);border:1px solid var(--warn-bd);border-radius:var(--rs)">
-        <div style="font-size:12px;font-weight:700;color:var(--warn-tx);margin-bottom:8px">⚠️ OC en UF — ingresa el monto en UF cobrado en esta factura</div>
+        <div style="font-size:12px;font-weight:700;color:var(--warn-tx);margin-bottom:8px">⚠️ OC en UF — ingresa el monto en UF $ cobrado en esta factura</div>
         <div style="display:flex;align-items:center;gap:8px">
-          <label style="font-size:12px;font-weight:600;color:var(--warn-tx);white-space:nowrap">Monto UF de la factura:</label>
+          <label style="font-size:12px;font-weight:600;color:var(--warn-tx);white-space:nowrap">Monto UF $ de la factura:</label>
           <input type="number" id="f-valor-uf" placeholder="ej: 766" step="0.0001"
             style="padding:7px 10px;border:1px solid var(--warn-bd);border-radius:var(--rs);font-family:inherit;font-size:13px;width:140px;background:var(--warn-bg2);color:var(--warn-tx2);outline:none"
             oninput="updateSaldoPreview()"/>
@@ -655,7 +655,7 @@ tbody td strong{color:var(--text);font-weight:600}
         </div>
         <!-- Campo UF: visible si la OC seleccionada es en UF -->
         <div id="impf-uf-row" style="display:none;margin-top:12px;padding:12px 14px;background:var(--warn-bg);border:1px solid var(--warn-bd);border-radius:var(--rs)">
-          <div style="font-size:12px;font-weight:700;color:var(--warn-tx);margin-bottom:8px">⚠️ OC en UF — ingresa el monto en UF cobrado en esta factura</div>
+          <div style="font-size:12px;font-weight:700;color:var(--warn-tx);margin-bottom:8px">⚠️ OC en UF — ingresa el monto en UF $ cobrado en esta factura</div>
           <div style="display:flex;align-items:center;gap:10px">
             <input type="number" id="impf-valor-uf" placeholder="ej: 766" step="0.0001"
               style="padding:7px 10px;border:1px solid var(--warn-bd);border-radius:var(--rs);font-family:inherit;font-size:13px;width:150px;background:var(--warn-bg2);color:var(--warn-tx2);outline:none"
@@ -837,7 +837,7 @@ tbody td strong{color:var(--text);font-weight:600}
         </div>
         <!-- Campo UF: visible si la OC seleccionada es en UF -->
         <div id="impb-uf-row" style="display:none;margin-top:12px;padding:12px 14px;background:var(--warn-bg);border:1px solid var(--warn-bd);border-radius:var(--rs)">
-          <div style="font-size:12px;font-weight:700;color:var(--warn-tx);margin-bottom:8px">⚠️ OC en UF — ingresa el monto en UF cobrado en esta boleta</div>
+          <div style="font-size:12px;font-weight:700;color:var(--warn-tx);margin-bottom:8px">⚠️ OC en UF — ingresa el monto en UF $ cobrado en esta boleta</div>
           <div style="display:flex;align-items:center;gap:10px">
             <input type="number" id="impb-valor-uf" placeholder="ej: 61.6" step="0.0001"
               style="padding:7px 10px;border:1px solid var(--warn-bd);border-radius:var(--rs);font-family:inherit;font-size:13px;width:150px;background:var(--warn-bg2);color:var(--warn-tx2);outline:none"
@@ -896,8 +896,8 @@ tbody td strong{color:var(--text);font-weight:600}
           <label style="margin:0;font-weight:400"><input type="radio" name="noc-moneda" value="uf" onchange="toggleNocMoneda()"> UF</label>
           <label style="margin:0;font-weight:400"><input type="radio" name="noc-moneda" value="usd" onchange="toggleNocMoneda()"> USD (US$)</label>
         </div>
-        <div class="form-group"><label id="noc-sub-label">Subtotal (Neto)</label><input type="number" id="noc-subtotal" placeholder="0" oninput="calcNocTotals()"/></div>
-        <div class="form-group"><label id="noc-iva-label">IVA</label><input type="number" id="noc-iva" placeholder="0" oninput="calcNocTotals()"/></div>
+        <div class="form-group"><label id="noc-sub-label">Subtotal (Neto)</label><input type="number" id="noc-subtotal" placeholder="0" step="any" oninput="calcNocTotals()"/></div>
+        <div class="form-group"><label id="noc-iva-label">IVA</label><input type="number" id="noc-iva" placeholder="0" step="any" oninput="calcNocTotals()"/></div>
         <div class="form-group"><label id="noc-total-label">Total OC</label><input type="number" id="noc-total" placeholder="0" readonly/></div>
         <div class="form-group form-full"><label>Descripción / Observaciones</label><textarea id="noc-obs" rows="2" placeholder="Descripción del contrato o servicio" style="padding:9px 12px;border:1px solid var(--border);border-radius:var(--rs);font-family:inherit;font-size:13.5px;resize:vertical"></textarea></div>
         <div class="form-group"><label>Mail responsable compras</label><input type="email" id="noc-mail" placeholder="compras@empresa.cl"/></div>
@@ -1375,7 +1375,7 @@ function facturadoByOC(nocId) {
 function facturadoByOCenUF(nocId) {
   // valorUF ahora es el monto en UF cobrado directamente en la factura (no una tasa a convertir)
   return factData.filter(f => f.ocId === nocId).reduce((s,f) => {
-    if (f.valorUF && f.valorUF > 0) return s + f.valorUF;
+    if (f.valorUF && f.valorUF > 0) return round4(s + f.valorUF);
     return s;
   }, 0);
 }
@@ -1398,7 +1398,7 @@ function saldoOC(oc) {
   if (oc.isUF) {
     const ufUsado  = facturadoByOCenUF(oc.noc);
     const pesosUsado = facturadoByOC(oc.noc);
-    const ufSaldo  = oc.total - ufUsado;
+    const ufSaldo  = round4(oc.total - ufUsado);
     const pct      = oc.total > 0 ? Math.min(ufUsado/oc.total*100, 100) : 0;
     return { isUF:true, isUSD:false, ufTotal:oc.total, ufUsado, ufSaldo, pesosUsado, pct, over: ufUsado > oc.total };
   }
@@ -1416,7 +1416,7 @@ function ocTieneSaldo(oc) {
 }
 function fmtOCMonto(oc, n) {
   if (oc.isUSD) return fmtUSD(n);
-  if (oc.isUF)  return 'UF ' + fmtUF(n);
+  if (oc.isUF)  return fmtUFP(n);
   return fmtCLP(n);
 }
 function ocMonedaBadge(oc) {
@@ -1516,13 +1516,13 @@ function refreshDashboard() {
         ? `<div class="oc-saldo-disp ${saldoCls}">${fmtUSD(s.usdSaldo)}</div>
            <div style="font-size:10px;color:var(--gray-400);margin-top:1px">${fmtCLP(s.pesosUsado)} facturado en $</div>`
         : s.isUF
-        ? `<div class="oc-saldo-disp ${saldoCls}">UF ${fmtUF(s.ufSaldo)}</div>
+        ? `<div class="oc-saldo-disp ${saldoCls}">${fmtUFP(s.ufSaldo)}</div>
            <div style="font-size:10px;color:var(--gray-400);margin-top:1px">${fmtCLP(s.pesosUsado)} facturado en $</div>`
         : `<div class="oc-saldo-disp ${saldoCls}">${fmtCLP(Math.max(s.saldo,0))}</div>`;
       const usadoLabel = s.isUSD
         ? `${fmtUSD(s.usdUsado)} de ${fmtUSD(s.usdTotal)} (${s.pct.toFixed(0)}%)`
         : s.isUF
-        ? `UF ${fmtUF(s.ufUsado)} de UF ${fmtUF(s.ufTotal)} (${s.pct.toFixed(0)}%)`
+        ? `${fmtUFP(s.ufUsado)} de ${fmtUFP(s.ufTotal)} (${s.pct.toFixed(0)}%)`
         : `Facturado ${fmtCLP(s.usado)} de ${fmtCLP(oc.total)} (${s.pct.toFixed(0)}%)`;
       return `
         <div class="oc-saldo-card">
@@ -1534,7 +1534,7 @@ function refreshDashboard() {
           <div class="oc-saldo-bar-wrap">
             <div style="font-size:11px;color:var(--gray-500);margin-bottom:4px">${usadoLabel}</div>
             <div class="bbar"><div class="bbar-fill ${cls}" style="width:${s.pct}%"></div></div>
-            ${s.over ? `<div style="font-size:11px;color:var(--red);margin-top:3px">⚠️ Excedido en ${s.isUSD?fmtUSD(s.usdUsado-s.usdTotal):s.isUF?'UF '+fmtUF(s.ufUsado-s.ufTotal):fmtCLP(s.usado-oc.total)}</div>` : ''}
+            ${s.over ? `<div style="font-size:11px;color:var(--red);margin-top:3px">⚠️ Excedido en ${s.isUSD?fmtUSD(s.usdUsado-s.usdTotal):s.isUF?fmtUFP(s.ufUsado-s.ufTotal):fmtCLP(s.usado-oc.total)}</div>` : ''}
             ${s.isUF && factData.filter(f=>f.ocId===oc.noc && !f.valorUF).length > 0
               ? `<div style="font-size:11px;color:var(--gold);margin-top:3px">⚠️ ${factData.filter(f=>f.ocId===oc.noc && !f.valorUF).length} factura(s) sin monto UF ingresado</div>` : ''}
             ${s.isUSD && factData.filter(f=>f.ocId===oc.noc && !f.valorUSD).length > 0
@@ -1549,7 +1549,7 @@ function refreshDashboard() {
     }).join('');
   }
   document.getElementById('saldo-summary').textContent =
-    `${ocFiltradas.length} OC${ocFiltradas.length!==ocData.length?` de ${ocData.length}`:''} · ${fmtCLP(ocFiltradas.reduce((s,o)=>s+o.total,0))} presupuestado`;
+    `${ocFiltradas.length} OC${ocFiltradas.length!==ocData.length?` de ${ocData.length}`:''} · ${fmtPresupuesto(ocFiltradas)} presupuestado`;
 
   // Facturas tabla en dashboard
   const tbody = document.getElementById('dash-fact-tbody');
@@ -1774,18 +1774,18 @@ function updateSaldoPreview() {
       ? (over ? `⚠️ Excede ${fmtUSD(usdNuevo-oc.total)}` : `Saldo USD: ${fmtUSD(oc.total-usdNuevo)} · Esta factura = ${fmtUSD(usdFact)}`)
       : 'Ingresa el monto USD cobrado en esta factura para ver el saldo';
   } else if (oc.isUF) {
-    const ufFact  = parseFloat(document.getElementById('f-valor-uf')?.value)||0;
+    const ufFact  = round4(parseFloat(document.getElementById('f-valor-uf')?.value)||0);
     const ufUsado = facturadoByOCenUF(ocId);
-    const ufNuevo = ufUsado + ufFact;
+    const ufNuevo = round4(ufUsado + ufFact);
     const pct     = oc.total > 0 ? Math.min(ufNuevo/oc.total*100,100) : 0;
     const over    = ufNuevo > oc.total;
     const cls     = over ? 'over' : pct > 80 ? 'warn' : '';
-    document.getElementById('f-saldo-label').textContent = `OC ${ocId} (UF) — Total: UF ${fmtUF(oc.total)}`;
+    document.getElementById('f-saldo-label').textContent = `OC ${ocId} (UF) — Total: ${fmtUFP(oc.total)}`;
     document.getElementById('f-saldo-pct').textContent   = ufFact > 0 ? `${pct.toFixed(1)}% utilizado` : 'Ingresa el monto UF de la factura';
     document.getElementById('f-saldo-fill').style.width  = pct + '%';
     document.getElementById('f-saldo-fill').className    = `bbar-fill ${cls}`;
     document.getElementById('f-saldo-sub').textContent   = ufFact > 0
-      ? (over ? `⚠️ Excede UF ${fmtUF(ufNuevo-oc.total)}` : `Saldo UF: ${fmtUF(oc.total-ufNuevo)} · Esta factura = UF ${fmtUF(ufFact)}`)
+      ? (over ? `⚠️ Excede ${fmtUFP(ufNuevo-oc.total)}` : `Saldo: ${fmtUFP(oc.total-ufNuevo)} · Esta factura = ${fmtUFP(ufFact)}`)
       : 'Ingresa el monto UF cobrado en esta factura para ver el saldo';
   } else {
     const usado = facturadoByOC(ocId);
@@ -1824,7 +1824,7 @@ function saveFact() {
   }
 
   const oc = ocData.find(o => o.noc === ocId);
-  const valorUF  = oc?.isUF  ? (parseFloat(document.getElementById('f-valor-uf')?.value)||0)  : 0;
+  const valorUF  = oc?.isUF  ? round4(parseFloat(document.getElementById('f-valor-uf')?.value)||0)  : 0;
   const valorUSD = oc?.isUSD ? (parseFloat(document.getElementById('f-valor-usd')?.value)||0) : 0;
   if (oc?.isUF  && !valorUF)  { notify('Debes ingresar el monto en UF cobrado en esta factura para OC en UF','error'); return; }
   if (oc?.isUSD && !valorUSD) { notify('Debes ingresar el monto en USD cobrado en esta factura para OC en USD','error'); return; }
@@ -1846,7 +1846,7 @@ function saveFact() {
   if (oc.isUSD && valorUSD > 0) {
     over = (s.usdUsado + valorUSD) > oc.total;
   } else if (oc.isUF && valorUF > 0) {
-    over = (s.ufUsado + valorUF) > oc.total;
+    over = round4(s.ufUsado + valorUF) > oc.total;
   } else if (!oc.isUF && !oc.isUSD) {
     over = (facturadoByOC(ocId) + total) > oc.total;
   }
@@ -1999,6 +1999,7 @@ async function rejectFact(id) {
 function openOCDetail(noc) {
   const oc = ocData.find(o => o.noc === noc);
   if (!oc) return;
+  const fmtDet = n => oc.isUF ? fmtUFP(n) : fmtCLP(n);
 
   document.getElementById('ocdet-title').textContent = `OC ${oc.noc} — ${oc.proveedor}`;
 
@@ -2017,12 +2018,12 @@ function openOCDetail(noc) {
     `<div class="d-field"><div class="dl">${l}</div><div class="dv">${v}</div></div>`).join('');
 
   document.getElementById('ocdet-items').innerHTML = (oc.items||[]).map(i =>
-    `<tr><td>${i.desc}</td><td>${i.qty}</td><td>${fmtCLP(i.price)}</td><td>${fmtCLP(i.qty*i.price)}</td></tr>`
+    `<tr><td>${i.desc}</td><td>${i.qty}</td><td>${fmtDet(i.price)}</td><td>${fmtDet(i.qty*i.price)}</td></tr>`
   ).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--gray-400)">Sin ítems</td></tr>';
 
-  document.getElementById('ocdet-sub').textContent   = fmtCLP(oc.subtotal||0);
-  document.getElementById('ocdet-iva').textContent   = fmtCLP(oc.iva||0);
-  document.getElementById('ocdet-total').textContent = fmtCLP(oc.total);
+  document.getElementById('ocdet-sub').textContent   = fmtDet(oc.subtotal||0);
+  document.getElementById('ocdet-iva').textContent   = fmtDet(oc.iva||0);
+  document.getElementById('ocdet-total').textContent = fmtDet(oc.total);
 
   // Budget bar — dual moneda/pesos
   const s = saldoOC(oc);
@@ -2041,16 +2042,16 @@ function openOCDetail(noc) {
       ${factData.filter(f=>f.ocId===noc && !f.valorUSD).length?`<div style="font-size:11px;color:var(--gold);margin-top:6px">⚠️ ${factData.filter(f=>f.ocId===noc && !f.valorUSD).length} factura(s) sin monto USD — no incluidas en el cálculo USD</div>`:''}
     </div>` : oc.isUF ? `
     <div class="bbar-wrap">
-      <div class="bbar-labels"><span>UF utilizada: ${fmtUF(s.ufUsado)} / UF ${fmtUF(s.ufTotal)}</span><span>${s.pct.toFixed(1)}%</span></div>
+      <div class="bbar-labels"><span>UF utilizada: ${fmtUFP(s.ufUsado)} / ${fmtUFP(s.ufTotal)}</span><span>${s.pct.toFixed(1)}%</span></div>
       <div class="bbar"><div class="bbar-fill ${s.over?'over':s.pct>80?'warn':''}" style="width:${s.pct}%"></div></div>
-      <div class="bbar-sub">${s.over?`⚠️ Excedido en UF ${fmtUF(s.ufUsado-s.ufTotal)}`:`Saldo UF: ${fmtUF(s.ufSaldo)}`}</div>
+      <div class="bbar-sub">${s.over?`⚠️ Excedido en ${fmtUFP(s.ufUsado-s.ufTotal)}`:`Saldo: ${fmtUFP(s.ufSaldo)}`}</div>
     </div>
     <div class="uf-block" style="margin-top:10px">
       <div class="uf-title">Resumen en ambas monedas</div>
-      <div class="uf-row"><span class="ul">Total OC</span><span class="uv">UF ${fmtUF(oc.total)}</span></div>
+      <div class="uf-row"><span class="ul">Total OC</span><span class="uv">${fmtUFP(oc.total)}</span></div>
       <div class="uf-row"><span class="ul">Facturado (en $)</span><span class="uv">${fmtCLP(s.pesosUsado)}</span></div>
-      <div class="uf-row"><span class="ul">Facturado (en UF)</span><span class="uv">UF ${fmtUF(s.ufUsado)}</span></div>
-      <div class="uf-row"><span class="ul">Saldo disponible</span><span class="uv" style="color:${s.over?'var(--red)':'var(--green)'}">UF ${fmtUF(s.ufSaldo)}</span></div>
+      <div class="uf-row"><span class="ul">Facturado (en UF)</span><span class="uv">${fmtUFP(s.ufUsado)}</span></div>
+      <div class="uf-row"><span class="ul">Saldo disponible</span><span class="uv" style="color:${s.over?'var(--red)':'var(--green)'}">${fmtUFP(s.ufSaldo)}</span></div>
       ${factData.filter(f=>f.ocId===noc && !f.valorUF).length?`<div style="font-size:11px;color:var(--gold);margin-top:6px">⚠️ ${factData.filter(f=>f.ocId===noc && !f.valorUF).length} factura(s) sin monto UF — no incluidas en el cálculo UF</div>`:''}
     </div>` : `
     <div class="bbar-wrap">
@@ -2069,7 +2070,7 @@ function openOCDetail(noc) {
               : `<span style="font-size:10px;color:var(--gold)">⚠️ Sin monto USD</span>`)
           : oc.isUF
           ? (f.valorUF
-              ? `<span style="font-size:10px;color:var(--warn-tx);background:var(--warn-bg3);padding:1px 5px;border-radius:3px">UF ${fmtUF(f.valorUF)}</span>`
+              ? `<span style="font-size:10px;color:var(--warn-tx);background:var(--warn-bg3);padding:1px 5px;border-radius:3px">${fmtUFP(f.valorUF)}</span>`
               : `<span style="font-size:10px;color:var(--gold)">⚠️ Sin monto UF</span>`)
           : '';
         return `
@@ -2240,8 +2241,12 @@ async function processPDF(file) {
 function parseManagerOC(text) {
   const first = re => { const m=text.match(re); return m ? m[1].trim() : ''; };
 
-  // Convierte string de monto a número entero
-  // Soporta: "1.186.500" → 1186500 | "3.820,4000" → 3820 | "$ 1.186.500" → 1186500
+  // Detectar moneda: USD (US$) o UF — mutuamente excluyentes, se prioriza USD
+  const _isUSD = /US\$\s*[\d\.,]+/i.test(text);
+  const _isUF  = !_isUSD && /UF\s*[\d\.,]+/i.test(text);
+
+  // Convierte string de monto a número
+  // Pesos: entero → "1.186.500" → 1186500 | UF: 4 decimales → "UF 8,7500" → 8.75
   function parseMonto(s) {
     if (!s) return 0;
     let c = s.replace(/\$/g,'').replace(/UF/gi,'').replace(/\s/g,'').trim();
@@ -2253,7 +2258,7 @@ function parseManagerOC(text) {
       // Solo puntos → son miles (formato chileno normal)
       c = c.replace(/\./g,'');
     }
-    return Math.round(parseFloat(c)) || 0;
+    return _isUF ? round4(parseFloat(c)) : (Math.round(parseFloat(c)) || 0);
   }
 
   // ── N° OC ──
@@ -2311,7 +2316,7 @@ function parseManagerOC(text) {
 
   const subtotal = parseMonto(netoStr);
   const iva      = parseMonto(ivaStr);
-  const total    = parseMonto(totalStr) || subtotal + iva;
+  const total    = parseMonto(totalStr) || round4(subtotal + iva);
 
   // ── Ítems ──
   // Patrón Manager: código + DESCRIPCIÓN EN CAPS + S.U.M + cantidad + precio_unit + dcto + total_item
@@ -2335,10 +2340,6 @@ function parseManagerOC(text) {
     items.push({ desc, qty: 1, price: subtotal });
   }
 
-  // Detectar moneda: USD (US$) o UF — mutuamente excluyentes, se prioriza USD
-  const _isUSD = /US\$\s*[\d\.,]+/i.test(text);
-  const _isUF  = !_isUSD && /UF\s*[\d\.,]+/i.test(text);
-
   const obs = first(/Observaciones\s*[:\-]?\s*\n?\s*([^\n\r]{10,200})/i);
 
   return { nocManager, fecha, unidad, unidadRut, proveedor, provRut, subtotal, iva, total, items, observaciones: obs || '', _isUF, _isUSD };
@@ -2351,21 +2352,22 @@ function showImpError(msg) {
 }
 
 function showImpPreview(d) {
-  const monedaPre = d._isUSD ? 'US$ ' : d._isUF ? 'UF ' : '';
+  const monedaPre = d._isUSD ? 'US$ ' : '';
+  const fmtPrev   = n => d._isUF ? fmtUFP(n) : monedaPre + fmtCLP(n);
   const fields = [
     ['N° OC Manager', d.nocManager||'—'], ['Fecha', d.fecha||'—'],
     ['Empresa emisora', d.unidad||'—'], ['RUT Emisor', d.unidadRut||'—'],
     ['Proveedor', d.proveedor||'⚠️ No detectado — completa abajo'],
     ['RUT Proveedor', d.provRut||'—'],
-    ['Neto', monedaPre+fmtCLP(d.subtotal)],
-    ['IVA',  monedaPre+fmtCLP(d.iva)],
-    ['Total',monedaPre+fmtCLP(d.total)],
+    ['Neto', fmtPrev(d.subtotal)],
+    ['IVA',  fmtPrev(d.iva)],
+    ['Total',fmtPrev(d.total)],
   ];
   document.getElementById('prev-grid').innerHTML = fields.map(([l,v]) =>
     `<div class="prev-field"><span class="pl">${l}:</span> <span style="${!v||v.startsWith('⚠️')?'color:var(--gold);font-weight:600':''}">${v}</span></div>`).join('');
   document.getElementById('prev-items').innerHTML = (d.items||[]).map(i =>
     `<div style="font-size:12px;padding:5px 0;border-bottom:1px solid var(--ok-bd);display:flex;justify-content:space-between;gap:12px">
-      <span>${i.qty} × ${i.desc}</span><span style="font-weight:600">${monedaPre+fmtCLP(i.qty*i.price)}</span>
+      <span>${i.qty} × ${i.desc}</span><span style="font-weight:600">${fmtPrev(i.qty*i.price)}</span>
     </div>`).join('') || '<span style="font-size:12px;color:var(--gray-400)">No se detectaron ítems</span>';
   document.getElementById('imp-preview').classList.add('show');
   document.getElementById('imp-extra').style.display = 'block';
@@ -2671,18 +2673,18 @@ function updateImpfSaldo() {
       ? (over ? `⚠️ Excede ${fmtUSD(usdNuevo-oc.total)}` : `Saldo: ${fmtUSD(oc.total-usdNuevo)} · Esta factura = ${fmtUSD(usdFact)}`)
       : 'Ingresa el monto USD cobrado en la factura para ver el saldo';
   } else if (oc.isUF) {
-    const ufFact  = parseFloat(document.getElementById('impf-valor-uf')?.value)||0;
+    const ufFact  = round4(parseFloat(document.getElementById('impf-valor-uf')?.value)||0);
     const ufUsado = facturadoByOCenUF(ocId);
-    const ufNuevo = ufUsado + ufFact;
+    const ufNuevo = round4(ufUsado + ufFact);
     const pct     = oc.total > 0 ? Math.min(ufNuevo/oc.total*100,100) : 0;
     const over    = ufNuevo > oc.total;
     const cls     = over ? 'over' : pct > 80 ? 'warn' : '';
-    document.getElementById('impf-saldo-label').textContent  = `OC ${ocId} (UF) — Total: UF ${fmtUF(oc.total)}`;
+    document.getElementById('impf-saldo-label').textContent  = `OC ${ocId} (UF) — Total: ${fmtUFP(oc.total)}`;
     document.getElementById('impf-saldo-pct').textContent    = ufFact > 0 ? `${pct.toFixed(1)}% utilizado` : 'Ingresa el monto UF';
     document.getElementById('impf-saldo-fill').style.width   = pct + '%';
     document.getElementById('impf-saldo-fill').className     = `bbar-fill ${cls}`;
     document.getElementById('impf-saldo-sub').textContent    = ufFact > 0
-      ? (over ? `⚠️ Excede en UF ${fmtUF(ufNuevo-oc.total)}` : `Saldo: UF ${fmtUF(oc.total-ufNuevo)} · Esta factura = UF ${fmtUF(ufFact)}`)
+      ? (over ? `⚠️ Excede en ${fmtUFP(ufNuevo-oc.total)}` : `Saldo: ${fmtUFP(oc.total-ufNuevo)} · Esta factura = ${fmtUFP(ufFact)}`)
       : 'Ingresa el monto UF cobrado en la factura para ver el saldo';
   } else {
     const usado = facturadoByOC(ocId);
@@ -2729,7 +2731,7 @@ function saveImportedFact() {
   let valorUF = 0, valorUSD = 0;
   if (oc?.isUF) {
     const impfUFEl = document.getElementById('impf-valor-uf');
-    valorUF = impfUFEl ? parseFloat(impfUFEl.value)||0 : 0;
+    valorUF = impfUFEl ? round4(parseFloat(impfUFEl.value)||0) : 0;
     if (!valorUF) { notify('Esta OC es en UF. Ingresa el monto en UF cobrado en esta factura.','error'); return; }
   }
   if (oc?.isUSD) {
@@ -2761,7 +2763,7 @@ function saveImportedFact() {
   if (oc?.isUSD && valorUSD > 0) {
     over = (facturadoByOCenUSD(ocId) + valorUSD) > oc.total;
   } else if (oc?.isUF && valorUF > 0) {
-    over = (facturadoByOCenUF(ocId) + valorUF) > oc.total;
+    over = round4(facturadoByOCenUF(ocId) + valorUF) > oc.total;
   } else if (oc && !oc.isUF && !oc.isUSD) {
     over = (facturadoByOC(ocId) + d.total) > oc.total;
   }
@@ -2995,7 +2997,7 @@ function renderUFPreview() {
   document.getElementById('uf-preview-tbody').innerHTML = ufParsedData.map(r => `
     <tr style="border-bottom:1px solid var(--ok-bg3)">
       <td style="padding:5px 10px">${fmt(r.fecha)}</td>
-      <td style="padding:5px 10px;text-align:right;font-family:'JetBrains Mono',monospace">${fmtUF(r.valor)}</td>
+      <td style="padding:5px 10px;text-align:right;font-family:'JetBrains Mono',monospace">${new Intl.NumberFormat('es-CL',{minimumFractionDigits:2,maximumFractionDigits:2}).format(r.valor||0)}</td>
     </tr>`).join('');
 
   document.getElementById('uf-preview').classList.add('show');
@@ -3049,7 +3051,7 @@ function openAjusteTC(noc) {
 
   const s = saldoOC(oc);
   const monedaLabel = oc.isUSD ? 'USD' : 'UF';
-  const fmtM = n => oc.isUSD ? fmtUSD(n) : ('UF ' + fmtUF(n));
+  const fmtM = n => oc.isUSD ? fmtUSD(n) : fmtUFP(n);
   const saldoVal = oc.isUSD ? s.usdSaldo : s.ufSaldo;
   const usadoVal = oc.isUSD ? s.usdUsado : s.ufUsado;
   const saldoAbs = Math.abs(saldoVal);
@@ -3332,17 +3334,17 @@ function updateImpbSaldo() {
       ? (over ? `⚠️ Excede ${fmtUSD(usdNuevo-oc.total)}` : `Saldo: ${fmtUSD(oc.total-usdNuevo)} · Esta boleta = ${fmtUSD(usdBoleta)}`)
       : 'Ingresa el monto USD cobrado en la boleta para ver el saldo';
   } else if (oc.isUF) {
-    const ufBoleta = parseFloat(document.getElementById('impb-valor-uf')?.value)||0;
+    const ufBoleta = round4(parseFloat(document.getElementById('impb-valor-uf')?.value)||0);
     const ufUsado  = facturadoByOCenUF(ocId);
-    const ufNuevo  = ufUsado + ufBoleta;
+    const ufNuevo  = round4(ufUsado + ufBoleta);
     const pct      = oc.total>0 ? Math.min(ufNuevo/oc.total*100,100) : 0;
     const over     = ufNuevo > oc.total;
-    document.getElementById('impb-saldo-label').textContent = `OC ${oc.noc} (UF) — Total: UF ${fmtUF(oc.total)}`;
+    document.getElementById('impb-saldo-label').textContent = `OC ${oc.noc} (UF) — Total: ${fmtUFP(oc.total)}`;
     document.getElementById('impb-saldo-pct').textContent   = ufBoleta>0 ? `${pct.toFixed(1)}% utilizado` : 'Ingresa el monto UF';
     document.getElementById('impb-saldo-fill').style.width  = pct+'%';
     document.getElementById('impb-saldo-fill').className    = `bbar-fill ${over?'over':pct>80?'warn':''}`;
     document.getElementById('impb-saldo-sub').textContent   = ufBoleta>0
-      ? (over ? `⚠️ Excede en UF ${fmtUF(ufNuevo-oc.total)}` : `Saldo: UF ${fmtUF(oc.total-ufNuevo)} · Esta boleta = UF ${fmtUF(ufBoleta)}`)
+      ? (over ? `⚠️ Excede en ${fmtUFP(ufNuevo-oc.total)}` : `Saldo: ${fmtUFP(oc.total-ufNuevo)} · Esta boleta = ${fmtUFP(ufBoleta)}`)
       : 'Ingresa el monto UF cobrado en la boleta para ver el saldo';
   } else {
     const usado=facturadoByOC(oc.noc), nuevo=usado+(d.liquido||0);
@@ -3374,7 +3376,7 @@ async function saveImportedBoleta() {
   let valorUF = 0, valorUSD = 0;
   if (oc?.isUF) {
     const impbUFEl = document.getElementById('impb-valor-uf');
-    valorUF = impbUFEl ? parseFloat(impbUFEl.value)||0 : 0;
+    valorUF = impbUFEl ? round4(parseFloat(impbUFEl.value)||0) : 0;
     if (!valorUF) { notify('Esta OC es en UF. Ingresa el monto en UF cobrado en esta boleta.','error'); return; }
   }
   if (oc?.isUSD) {
@@ -3419,7 +3421,7 @@ function openNuevaOCModal() {
 
 function toggleNocMoneda() {
   const moneda = document.querySelector('input[name="noc-moneda"]:checked')?.value || 'pesos';
-  const label = moneda==='uf' ? 'UF' : moneda==='usd' ? 'USD' : '$';
+  const label = moneda==='uf' ? 'UF $' : moneda==='usd' ? 'USD' : '$';
   document.getElementById('noc-sub-label').textContent   = moneda==='pesos' ? 'Subtotal (Neto $)' : `Subtotal (${label})`;
   document.getElementById('noc-iva-label').textContent   = moneda==='pesos' ? 'IVA ($)' : `IVA (${label})`;
   document.getElementById('noc-total-label').textContent = moneda==='pesos' ? 'Total OC ($)' : `Total OC (${label})`;
@@ -3440,9 +3442,10 @@ async function saveNuevaOC() {
   const moneda  = document.querySelector('input[name="noc-moneda"]:checked')?.value || 'pesos';
   const isUF    = moneda === 'uf';
   const isUSD   = moneda === 'usd';
-  const sub     = parseFloat(document.getElementById('noc-subtotal').value)||0;
-  const iva     = parseFloat(document.getElementById('noc-iva').value)||0;
-  const total   = sub + iva;
+  const rnd     = isUF ? round4 : (n => n);
+  const sub     = rnd(parseFloat(document.getElementById('noc-subtotal').value)||0);
+  const iva     = rnd(parseFloat(document.getElementById('noc-iva').value)||0);
+  const total   = rnd(sub + iva);
   if (!total)   { notify('Ingresa el monto total de la OC.','error'); return; }
   const nocManager = document.getElementById('noc-manager').value.trim();
   // Validar duplicado
@@ -3515,7 +3518,7 @@ function openEditOC(noc) {
     { label:'RUT Proveedor',    key:'provRut',    val:oc.provRut||'' },
     { label:'Empresa (Unidad)', key:'unidad',     val:oc.unidad||'' },
     { label:'N° Manager',       key:'nocManager', val:oc.nocManager||'' },
-    { label:`Total OC (${oc.isUSD?'USD':oc.isUF?'UF':'$'})`, key:'total', val:oc.total, type:'number' },
+    { label:`Total OC (${oc.isUSD?'USD':oc.isUF?'UF $':'$'})`, key:'total', val:oc.total, type:'number' },
   ];
   let html = `<div style="margin-bottom:14px;font-size:13px;color:var(--gray-500)">Editando OC <strong>${noc}</strong></div>`;
   html += '<div class="form-grid">';
@@ -3530,6 +3533,7 @@ function openEditOC(noc) {
       const el = document.getElementById(`edit-oc-${c.key}`);
       if (!el) return;
       oc[c.key] = c.type === 'number' ? (parseFloat(el.value)||0) : el.value.trim();
+      if (c.key === 'total' && oc.isUF) oc.total = round4(oc.total);
     });
     saveOCToGraph(oc).then(()=>{ refreshDashboard(); renderMaestroOC(); notify(`✅ OC ${noc} actualizada`, 'success'); });
   });
@@ -3546,7 +3550,7 @@ function openEditFact(id) {
     { label:'Neto ($)',     key:'neto',         val:f.neto, type:'number' },
     { label:'IVA ($)',      key:'iva',          val:f.iva, type:'number' },
     { label:'Mail Aprov.',  key:'mailAprov',    val:f.mailAprov||'' },
-    ...(oc?.isUF  ? [{ label:'Monto UF de la factura',  key:'valorUF',  val:f.valorUF||'',  type:'number' }] : []),
+    ...(oc?.isUF  ? [{ label:'Monto UF $ de la factura',  key:'valorUF',  val:f.valorUF||'',  type:'number' }] : []),
     ...(oc?.isUSD ? [{ label:'Monto USD de la factura', key:'valorUSD', val:f.valorUSD||'', type:'number' }] : []),
   ];
   let html = `<div style="margin-bottom:14px;font-size:13px;color:var(--gray-500)">Editando ${f.formaPago==='Honorarios'?'Boleta':'Factura'} <strong>N°${f.num}</strong></div>`;
@@ -3589,6 +3593,7 @@ function openEditFact(id) {
       f[c.key] = c.type === 'number' ? (parseFloat(el.value)||0) : el.value.trim();
     });
     f.total = (f.neto||0) + (f.iva||0);
+    f.valorUF = round4(f.valorUF);
 
     const nuevaOC = ocData.find(o => o.noc === nuevoOcId);
     if (nuevoOcId !== ocIdAnterior) {
@@ -3646,7 +3651,21 @@ function showGenericModal(title, bodyHtml, onSave) {
 // ══════════════════════════════
 function closeModal(id) { document.getElementById(id)?.classList.remove('open'); }
 function fmtCLP(n) { return new Intl.NumberFormat('es-CL',{style:'currency',currency:'CLP',maximumFractionDigits:0}).format(n||0); }
-function fmtUF(n)  { return new Intl.NumberFormat('es-CL',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n||0); }
+// UF: se trabaja siempre con 4 decimales exactos (igual que los PDF de Manager) y se muestra como "UF $1.234,5678"
+function round4(n) { return Math.round((Number(n)||0) * 10000) / 10000; }
+function fmtUF(n)  { return new Intl.NumberFormat('es-CL',{minimumFractionDigits:4,maximumFractionDigits:4}).format(round4(n)); }
+function fmtUFP(n) { return 'UF $' + fmtUF(n); }
+// Total presupuestado separado por moneda (no se suman pesos con UF ni USD)
+function fmtPresupuesto(ocs) {
+  const pesos = ocs.filter(o => !o.isUF && !o.isUSD).reduce((s,o) => s + (o.total||0), 0);
+  const uf    = round4(ocs.filter(o => o.isUF).reduce((s,o) => s + (o.total||0), 0));
+  const usd   = ocs.filter(o => o.isUSD).reduce((s,o) => s + (o.total||0), 0);
+  const partes = [];
+  if (pesos || (!uf && !usd)) partes.push(fmtCLP(pesos));
+  if (uf)  partes.push(fmtUFP(uf));
+  if (usd) partes.push(fmtUSD(usd));
+  return partes.join(' + ');
+}
 function fmtUSD(n) { return 'US$ ' + new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n||0); }
 function fmt(d) { if(!d) return '—'; const [y,m,day]=d.split('-'); return `${day}/${m}/${y}`; }
 // Convierte un monto tecleado a mano (con o sin formato chileno de miles) a número.
