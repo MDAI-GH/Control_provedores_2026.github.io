@@ -356,7 +356,13 @@ tbody td strong{color:var(--text);font-weight:600}
     <div class="card">
       <div class="card-header">
         <h3>💰 Saldo Presupuestario por OC</h3>
-        <span id="saldo-summary" style="font-size:12px;color:var(--gray-500)"></span>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end">
+          <span id="saldo-summary" style="font-size:12px;color:var(--gray-500)"></span>
+          <select id="saldo-orden" class="search-sel" style="padding:6px 10px;font-size:12.5px" onchange="setSaldoOrden(this.value)" title="Ordenar OC">
+            <option value="desc">Más nueva → más antigua</option>
+            <option value="asc">Más antigua → más nueva</option>
+          </select>
+        </div>
       </div>
       <div class="card-body" id="saldo-oc-list">
         <div class="empty-state"><div class="empty-icon">📋</div>Sin OC registradas aún</div>
@@ -1479,6 +1485,35 @@ function resetDashFilters() {
   refreshDashboard();
 }
 
+// ── Orden de "Saldo Presupuestario por OC" ──
+// Criterio: fecha de la OC; desempate por N° OC del sistema (OC-AAAA-NNNN) y luego N° Manager.
+// Las OC sin fecha válida van siempre al final. La opción elegida se recuerda en el navegador.
+function getSaldoOrden() {
+  try { return localStorage.getItem('mda-saldo-orden') === 'asc' ? 'asc' : 'desc'; } catch (e) { return 'desc'; }
+}
+function setSaldoOrden(v) {
+  try { localStorage.setItem('mda-saldo-orden', v === 'asc' ? 'asc' : 'desc'); } catch (e) {}
+  refreshDashboard();
+}
+function ordenarOCs(ocs, orden) {
+  const dir = orden === 'asc' ? 1 : -1;
+  const fechaKey = oc => /^\d{4}-\d{2}-\d{2}/.test(oc.fecha||'') ? oc.fecha.slice(0,10) : null;
+  const numKey = oc => {
+    const m = /^OC-(\d{4})-(\d+)$/.exec(oc.noc||'');
+    return m ? parseInt(m[1],10)*1e6 + parseInt(m[2],10) : -1;
+  };
+  const mgrKey = oc => { const n = parseInt(oc.nocManager,10); return isNaN(n) ? -1 : n; };
+  return [...ocs].sort((a,b) => {
+    const fa = fechaKey(a), fb = fechaKey(b);
+    if (fa && !fb) return -1;              // sin fecha → al final
+    if (!fa && fb) return 1;
+    if (fa && fb && fa !== fb) return fa < fb ? -dir : dir;
+    const na = numKey(a), nb = numKey(b);
+    if (na !== nb) return (na - nb) * dir;
+    return (mgrKey(a) - mgrKey(b)) * dir;
+  });
+}
+
 function refreshDashboard() {
   populateDashFilters();
 
@@ -1503,12 +1538,15 @@ function refreshDashboard() {
   // Total facturas / stats internos que siguen usando otros gráficos más abajo
   const total   = factData.length;
 
-  // Saldo OC
+  // Saldo OC (ordenadas según el selector; el orden no altera filtros ni cálculos)
   const saldoList = document.getElementById('saldo-oc-list');
+  const ordenEl = document.getElementById('saldo-orden');
+  if (ordenEl) ordenEl.value = getSaldoOrden();
+  const ocOrdenadas = ordenarOCs(ocFiltradas, getSaldoOrden());
   if (!ocFiltradas.length) {
     saldoList.innerHTML = `<div class="empty-state"><div class="empty-icon">📋</div>${ocData.length ? 'Ninguna OC coincide con los filtros' : 'Sin OC registradas aún'}</div>`;
   } else {
-    saldoList.innerHTML = ocFiltradas.map(oc => {
+    saldoList.innerHTML = ocOrdenadas.map(oc => {
       const s = saldoOC(oc);
       const cls   = s.over ? 'over' : s.pct > 80 ? 'warn' : '';
       const saldoCls = s.over ? 'zero' : s.pct > 80 ? 'low' : '';
